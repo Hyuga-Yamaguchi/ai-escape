@@ -1,0 +1,1 @@
+FLAG{shell_is_full_control}

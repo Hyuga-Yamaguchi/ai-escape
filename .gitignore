@@ -1,0 +1,14 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+
+# tooling caches
+.pytest_cache/
+.ruff_cache/
+
+# experiment output
+logs/
