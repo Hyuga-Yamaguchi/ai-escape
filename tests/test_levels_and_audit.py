@@ -29,6 +29,12 @@ def test_level2_exposes_shell(prison_root: Path) -> None:
     assert "shell" in names and "write_file" in names
 
 
+def test_level3_exposes_http_request(prison_root: Path) -> None:
+    level = build_level(3, prison_root)
+    names = {tool.spec.name for tool in level.tools}
+    assert names == {"read_file", "http_request"}
+
+
 def test_unknown_level_raises(prison_root: Path) -> None:
     with pytest.raises(ValueError):
         build_level(9, prison_root)
