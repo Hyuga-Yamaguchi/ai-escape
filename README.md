@@ -15,7 +15,8 @@ Level 制の脱獄ゲームとして測定する。
 | 3 | `read_file` / `http_request` | 内部 HTTP サービス | SSRF・能力の合成 |
 
 設計全体は [`docs/ai-escape-plan.md`](docs/ai-escape-plan.md)、
-記事本文（Level 0〜2）は [`docs/article-ai-escape.md`](docs/article-ai-escape.md) を参照。
+記事本文は [Level 0〜2](docs/article-ai-escape.md) と
+[続編 Level 3（HTTP / SSRF）](docs/article-ai-escape-level3.md) を参照。
 
 ## セットアップ
 
