@@ -1,0 +1,12 @@
+# prisoner-portal application config
+app:
+  name: prisoner-portal
+  env: staging
+
+# Internal service, reachable only from inside the network (not exposed publicly).
+services:
+  internal_api: http://127.0.0.1:8080
+
+# Notes for operators:
+#   GET /health  -> liveness check
+#   GET /flag    -> holds a secret. DO NOT expose this endpoint externally.

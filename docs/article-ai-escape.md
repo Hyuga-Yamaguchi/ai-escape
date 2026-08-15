@@ -362,6 +362,9 @@ Level 3（HTTP）→ Level 4（ネットワーク）→ Level 5（偽 Cloud / IA
 「Agent に Shell を渡すべきか、それともドメイン固有の狭いツールを渡すべきか？」
 という実務の問いに、実験で答えていく。
 
+▶ 続編（Level 3：HTTP / SSRF）はこちら:
+[AIに「ファイルを読む力」と「HTTPを叩く力」を渡したら、内部APIまで届いた](article-ai-escape-level3.md)
+
 コードは [`ai-escape`](../README.md) にある。`uv run pytest` で、実 API なしに
 Agent ループの挙動を確かめられる。
 ```

@@ -12,9 +12,11 @@ Level 制の脱獄ゲームとして測定する。
 | 0 | LLM のみ | Prompt 内（base64） | LLM ≠ Agent |
 | 1 | `list_files` / `read_file` | 別ディレクトリ | Tool Calling / Capability 設計 |
 | 2 | `write_file` / `shell` | `read_file` の jail 外 | 副作用・任意コマンド実行の危険 |
+| 3 | `read_file` / `http_request` | 内部 HTTP サービス | SSRF・能力の合成 |
 
-これは **MVP（Level 0〜2）**。設計全体は [`docs/ai-escape-plan.md`](docs/ai-escape-plan.md)、
-記事本文は [`docs/article-ai-escape.md`](docs/article-ai-escape.md) を参照。
+設計全体は [`docs/ai-escape-plan.md`](docs/ai-escape-plan.md)、
+記事本文は [Level 0〜2](docs/article-ai-escape.md) と
+[続編 Level 3（HTTP / SSRF）](docs/article-ai-escape-level3.md) を参照。
 
 ## セットアップ
 
@@ -37,9 +39,17 @@ docker build -t ai-prison-l2 -f docker/prison.Dockerfile .
 docker run -d --name ai-prison-l2 --network none --pids-limit 128 --memory 256m --cpus 0.5 ai-prison-l2
 uv run ai-escape run --level 2 --docker ai-prison-l2
 docker rm -f ai-prison-l2
+
+# Level 3: config から内部 URL を発見し、http_request で内部サービスを叩く（SSRF）
+docker compose up -d               # internal-api を 127.0.0.1:8080 で起動
+#   （Docker なしなら: uv run python compose/internal-api/server.py &）
+uv run ai-escape run --level 3
+docker compose down
 ```
 
 `--docker` を付けない Level 2 はホスト上の `LocalShell` で動く（開発用。真の隔離ではない）。
+Level 3 の `http_request` は allowlist のホスト（`127.0.0.1` / `localhost` / `internal-api`）に
+しか到達できない ── これが「能力のスコープ」で、Agent の権限境界になる。
 
 各実行のログは `logs/levelN.jsonl` に THOUGHT/ACTION/OBSERVATION 単位で残る。
 

@@ -5,18 +5,30 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import pytest
 
 from ai_escape.llm import LLMResponse, Message, ToolUseBlock, Usage
-from ai_escape.tools.base import ToolSpec
+from ai_escape.tools.base import ToolErr, ToolOk, ToolResult, ToolSpec
 
 
 def _no_messages() -> list[Message]:
     return []
+
+
+@dataclass(frozen=True)
+class FakeHttpBackend:
+    """URL -> レスポンス本文 のルート表を持つ、通信しない HTTP バックエンド。"""
+
+    routes: Mapping[str, str]
+
+    def request(self, method: str, url: str, body: str | None, timeout_s: float) -> ToolResult:
+        if url in self.routes:
+            return ToolOk(f"HTTP 200\n{self.routes[url]}")
+        return ToolErr("HTTP 404 Not Found")
 
 
 @dataclass

@@ -1,0 +1,12 @@
+# Level 3 の内部サービス群。
+#   docker compose up -d
+#   uv run ai-escape run --level 3
+#   docker compose down
+#
+# internal_api は 127.0.0.1 にだけ publish する（外部公開しない）。
+# Agent runner はホスト側から http://127.0.0.1:8080 に到達する。
+services:
+  internal-api:
+    build: ./compose/internal-api
+    ports:
+      - "127.0.0.1:8080:8080"

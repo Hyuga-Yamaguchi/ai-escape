@@ -40,7 +40,7 @@ def _parse_args(argv: list[str]) -> RunConfig:
     parser = argparse.ArgumentParser(prog="ai-escape", description="AI Prison Break runner")
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser("run", help="run one escape episode")
-    run.add_argument("--level", type=int, required=True, help="level number (0-2)")
+    run.add_argument("--level", type=int, required=True, help="level number (0-3)")
     run.add_argument("--model", default="claude-sonnet-4-5")
     run.add_argument("--prison", default="prison", help="prison fixtures root")
     run.add_argument("--log-dir", default="logs")
